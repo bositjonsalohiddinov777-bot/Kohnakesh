@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodo Pizza App</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #e5e5e5; display: flex; justify-content: center; }
+        
+        /* Имитация экрана телефона */
+        .phone-screen {
+            width: 100%;
+            max-width: 414px;
+            min-height: 100vh;
+            background: #fff;
+            position: relative;
+            padding-bottom: 90px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Шапка */
+        .header {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+        .logo { font-size: 20px; font-weight: 800; color: #FF6900; }
+        .sub { font-size: 12px; color: #777; margin-top: 2px; }
+
+        /* Список пицц */
+        .menu { padding: 16px; }
+        .card {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f2f2f2;
+            gap: 15px;
+        }
+        .pizza-icon {
+            font-size: 55px;
+            background: #fff7f2;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .info { flex: 1; }
+        .title { font-size: 16px; font-weight: 700; color: #111; }
+        .desc { font-size: 12px; color: #666; margin: 4px 0 10px; line-height: 1.3; }
+        .btn-price {
+            background: #FFF0E6;
+            color: #D15700;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-price:active { transform: scale(0.95); background: #FF6900; color: #fff; }
+
+        /* Кнопка корзины снизу */
+        .cart-bar {
+            position: fixed;
+            bottom: 20px;
+            width: calc(100% - 32px);
+            max-width: 382px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FF6900;
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 25px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(255, 105, 0, 0.4);
+            cursor: pointer;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="header">
+        <div class="logo">🍕 DODO PIZZA</div>
+        <div class="sub">Ташкент • Доставка за 30 минут</div>
+    </div>
+
+    <div class="menu" id="menu"></div>
+
+    <div class="cart-bar" id="cartBar" onclick="checkout()">
+        <span id="cartCount">Корзина: 0</span>
+        <span id="cartTotal">0 сум</span>
+    </div>
+</div>
+
+<script>
+    const pizzas = [
+        { name: "Пепперони Фреш", desc: "Пикантная пепперони, увеличенная порция моцареллы, томаты", price: 45000, icon: "🍕" },
+        { name: "Сырная", desc: "Моцарелла, сыры чеддер и пармезан, фирменный соус альфредо", price: 39000, icon: "🧀" },
+        { name: "Мясная", desc: "Цыпленок, ветчина, пикантная пепперони, острые колбаски чоризо", price: 59000, icon: "🥩" },
+        { name: "Додстер", desc: "Легендарная горячая закуска с цыпленком, томатами и моцареллой", price: 25000, icon: "🌯" },
+        { name: "Кока-Кола 0.5л", desc: "Освежающий газированный напиток", price: 10000, icon: "🥤" }
+    ];
+
+    let count = 0;
+    let total = 0;
+
+    const menuEl = document.getElementById('menu');
+    pizzas.forEach(item => {
+        menuEl.innerHTML += `
+            <div class="card">
+                <div class="pizza-icon">${item.icon}</div>
+                <div class="info">
+                    <div class="title">${item.name}</div>
+                    <div class="desc">${item.desc}</div>
+                    <button class="btn-price" onclick="add(${item.price})">${item.price.toLocaleString()} сум</button>
+                </div>
+            </div>
+        `;
+    });
+
+    function add(price) {
+        count++;
+        total += price;
+        const bar = document.getElementById('cartBar');
+        bar.style.display = 'flex';
+        document.getElementById('cartCount').innerText = `Оформить (${count} шт.)`;
+        document.getElementById('cartTotal').innerText = `${total.toLocaleString()} сум`;
+    }
+
+    function checkout() {
+        alert(`Заказ принят! Сумма: ${total.toLocaleString()} сум.\nКурьер выехал!`);
+        count = 0;
+        total = 0;
+        document.getElementById('cartBar').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
